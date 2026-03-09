@@ -1,0 +1,211 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>麻布台ヒルズ おすすめレストランダッシュボード</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Helvetica Neue',Arial,'Hiragino Kaku Gothic ProN',sans-serif;background:#f5f3ef;color:#333;line-height:1.6}
+  .hero{background:linear-gradient(135deg,#1a1a2e 0%,#16213e 50%,#0f3460 100%);color:#fff;padding:3rem 2rem;text-align:center}
+  .hero h1{font-size:2rem;font-weight:300;letter-spacing:.15em;margin-bottom:.5rem}
+  .hero p{font-size:.95rem;opacity:.7;letter-spacing:.1em}
+  .filters{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;padding:1.5rem 2rem;background:#fff;border-bottom:1px solid #e8e4df}
+  .filters button{padding:.5rem 1.2rem;border:1px solid #ccc;border-radius:20px;background:#fff;cursor:pointer;font-size:.85rem;transition:all .2s}
+  .filters button:hover,.filters button.active{background:#0f3460;color:#fff;border-color:#0f3460}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:1.5rem;padding:2rem;max-width:1400px;margin:0 auto}
+  .card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.06);transition:transform .2s,box-shadow .2s}
+  .card:hover{transform:translateY(-4px);box-shadow:0 8px 24px rgba(0,0,0,.1)}
+  .card-header{padding:1.5rem 1.5rem 1rem;border-bottom:1px solid #f0ece7}
+  .card-header h2{font-size:1.15rem;font-weight:600;margin-bottom:.3rem}
+  .card-header .genre{display:inline-block;font-size:.75rem;background:#f0ece7;color:#666;padding:.2rem .6rem;border-radius:10px;margin-bottom:.5rem}
+  .card-header .budget{font-size:.85rem;color:#b8860b;font-weight:500}
+  .card-body{padding:1rem 1.5rem}
+  .card-body .info-row{display:flex;align-items:flex-start;gap:.6rem;margin-bottom:.6rem;font-size:.85rem}
+  .card-body .info-row .label{min-width:60px;color:#999;flex-shrink:0}
+  .card-body .info-row .value{color:#444}
+  .tags{display:flex;flex-wrap:wrap;gap:.4rem;padding:0 1.5rem 1rem}
+  .tags span{font-size:.7rem;background:#f7f5f2;color:#888;padding:.2rem .5rem;border-radius:8px}
+  .card-footer{display:flex;justify-content:space-between;align-items:center;padding:.75rem 1.5rem;border-top:1px solid #f0ece7;background:#fafaf8}
+  .card-footer a{font-size:.8rem;color:#0f3460;text-decoration:none;font-weight:500}
+  .card-footer a:hover{text-decoration:underline}
+  .card-footer .open-date{font-size:.75rem;color:#aaa}
+  .comment-section{padding:.75rem 1.5rem 1rem;border-top:1px solid #f0ece7}
+  .comment-section textarea{width:100%;border:1px solid #e0dcd6;border-radius:8px;padding:.5rem;font-size:.8rem;font-family:inherit;resize:vertical;min-height:48px;background:#fafaf8;transition:border-color .2s}
+  .comment-section textarea:focus{outline:none;border-color:#0f3460}
+  .comment-section .comment-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:.4rem}
+  .comment-section .comment-label{font-size:.75rem;color:#999}
+  .comment-section .comment-saved{font-size:.7rem;color:#2e7d32;opacity:0;transition:opacity .3s}
+  .badge{display:inline-block;font-size:.65rem;padding:.15rem .5rem;border-radius:8px;margin-left:.4rem;vertical-align:middle}
+  .badge-hotel{background:#e8d5f5;color:#7b2d8e}
+  .badge-french{background:#fde8e8;color:#c0392b}
+  .badge-italian{background:#e8f5e9;color:#2e7d32}
+  .badge-cafe{background:#fff3e0;color:#e65100}
+  .service-charge{font-size:.75rem;color:#c0392b;margin-top:.2rem}
+  .stats{display:flex;gap:1.5rem;justify-content:center;padding:1.5rem;flex-wrap:wrap}
+  .stat-box{background:#fff;border-radius:10px;padding:1rem 2rem;text-align:center;box-shadow:0 1px 6px rgba(0,0,0,.05)}
+  .stat-box .num{font-size:1.8rem;font-weight:700;color:#0f3460}
+  .stat-box .lbl{font-size:.75rem;color:#999;margin-top:.2rem}
+  footer{text-align:center;padding:2rem;font-size:.75rem;color:#aaa}
+  @media(max-width:600px){.grid{grid-template-columns:1fr;padding:1rem}.hero h1{font-size:1.4rem}}
+</style>
+</head>
+<body>
+<div class="hero">
+  <h1>麻布台ヒルズ グルメガイド</h1>
+  <p>AZABUDAI HILLS  RESTAURANT DASHBOARD</p>
+</div>
+<div class="stats">
+  <div class="stat-box"><div class="num">4</div><div class="lbl">掲載店舗</div></div>
+  <div class="stat-box"><div class="num">4</div><div class="lbl">ジャンル</div></div>
+  <div class="stat-box"><div class="num">999〜</div><div class="lbl">最低予算帯</div></div>
+  <div class="stat-box"><div class="num">100,000〜</div><div class="lbl">最高予算帯</div></div>
+</div>
+<div class="filters">
+  <button class="active" onclick="filterCards('all',this)">すべて</button>
+  <button onclick="filterCards('italian',this)">イタリアン</button>
+  <button onclick="filterCards('french',this)">フレンチ</button>
+  <button onclick="filterCards('cafe',this)">カフェ</button>
+  <button onclick="filterCards('hotel',this)">ホテル</button>
+</div>
+<div class="grid" id="card-grid">
+  <!-- Balcony by 6th -->
+  <div class="card" data-genre="italian" data-id="balcony">
+    <div class="card-header">
+      <span class="genre">イタリアンカフェバー</span>
+      <h2>Balcony by 6th <span class="badge badge-italian">Italian</span></h2>
+      <div class="budget">夜 ￥8,000〜￥9,999 ／ 昼 ￥3,000〜￥3,999</div>
+    </div>
+    <div class="card-body">
+      <div class="info-row"><span class="label"> 住所</span><span class="value">港区麻布台1-3-1 タワープラザ 3F</span></div>
+      <div class="info-row"><span class="label"> 最寄</span><span class="value">神谷町駅 5番出口 直結 ／ 六本木一丁目駅 徒歩4分</span></div>
+      <div class="info-row"><span class="label"> 営業</span><span class="value">08:00 - 23:00（L.O. 料理21:00 / ドリンク22:30）</span></div>
+      <div class="info-row"><span class="label"> 席数</span><span class="value">154席（店内110 + テラス44）</span></div>
+      <div class="info-row"><span class="label"> 決済</span><span class="value">VISA / Master / JCB / AMEX / Diners / Suica / iD / PayPay</span></div>
+      <div class="service-charge"> サービス料 10%</div>
+    </div>
+    <div class="tags">
+      <span> 朝食あり</span><span> ワインこだわり</span><span> ペット可</span><span> テラス席</span><span> 子供可</span><span> サプライズ可</span><span> 夜景</span><span> 車椅子可</span>
+    </div>
+    <div class="comment-section">
+      <div class="comment-header"><span class="comment-label"> ひとことメモ</span><span class="comment-saved" id="saved-balcony">保存しました</span></div>
+      <textarea placeholder="お店の感想やメモを書いてね..." oninput="saveComment('balcony',this)"></textarea>
+    </div>
+    <div class="card-footer">
+      <a href="https://tabelog.com/tokyo/A1307/A130701/13290916/" target="_blank" rel="noopener">食べログで見る </a>
+      <span class="open-date">Open: 2023.11.24</span>
+    </div>
+  </div>
+
+  <!-- ジャヌ東京 -->
+  <div class="card" data-genre="hotel" data-id="janu">
+    <div class="card-header">
+      <span class="genre">ホテル</span>
+      <h2>ジャヌ東京 <span class="badge badge-hotel">JANU TOKYO</span></h2>
+      <div class="budget">夜 ￥15,000〜￥19,999 ／ 昼 ￥10,000〜￥14,999</div>
+    </div>
+    <div class="card-body">
+      <div class="info-row"><span class="label"> 住所</span><span class="value">港区麻布台1-2-2</span></div>
+      <div class="info-row"><span class="label"> 最寄</span><span class="value">六本木一丁目駅 徒歩5分 ／ 神谷町駅 徒歩6分</span></div>
+      <div class="info-row"><span class="label"> 営業</span><span class="value">24時間（IN 15:00 / OUT 12:00）</span></div>
+      <div class="info-row"><span class="label"> 施設</span><span class="value">個室あり / 駐車場あり / 全席禁煙 / 喫煙ルーム完備</span></div>
+      <div class="info-row"><span class="label"> 決済</span><span class="value">カード可 / 電子マネー可</span></div>
+      <div class="service-charge"> サービス料 15%</div>
+    </div>
+    <div class="tags">
+      <span> メルカート</span><span> パティスリー</span><span> バー</span><span> グリル</span><span> 虎景軒</span><span> 飯倉</span><span> ラウンジ</span><span> SUMI</span>
+    </div>
+    <div class="comment-section">
+      <div class="comment-header"><span class="comment-label"> ひとことメモ</span><span class="comment-saved" id="saved-janu">保存しました</span></div>
+      <textarea placeholder="お店の感想やメモを書いてね..." oninput="saveComment('janu',this)"></textarea>
+    </div>
+    <div class="card-footer">
+      <a href="https://tabelog.com/tokyo/A1307/A130701/13296057/" target="_blank" rel="noopener">食べログで見る </a>
+      <span class="open-date">Open: 2024.03.13</span>
+    </div>
+  </div>
+  <!-- Hills House Dining 33 -->
+  <div class="card" data-genre="french" data-id="dining33">
+    <div class="card-header">
+      <span class="genre">フレンチ</span>
+      <h2>Hills House Dining 33 <span class="badge badge-french">French</span></h2>
+      <div class="budget">夜 ￥10,000〜￥14,999 ／ 昼 ￥10,000〜￥14,999</div>
+    </div>
+    <div class="card-body">
+      <div class="info-row"><span class="label"> 住所</span><span class="value">港区麻布台1-3-1 森JPタワー 33F</span></div>
+      <div class="info-row"><span class="label"> 最寄</span><span class="value">神谷町駅 5番出口 直結</span></div>
+      <div class="info-row"><span class="label"> 営業</span><span class="value">11:00-15:00（L.O.14:00）／ 18:00-23:00（L.O.22:00）</span></div>
+      <div class="info-row"><span class="label"> 席数</span><span class="value">164席 ／ 個室あり（2〜10名16,500）</span></div>
+      <div class="info-row"><span class="label"> 決済</span><span class="value">VISA / Master / JCB / AMEX / Diners / Suica / PayPay 他</span></div>
+      <div class="service-charge"> サービス料 12%</div>
+    </div>
+    <div class="tags">
+      <span> 夜景</span><span> サプライズ可</span><span> ソムリエ</span><span> ベジタリアン</span><span> ドレスコード</span><span> 接待向き</span><span> 車椅子可</span><span> 貸切可(50名〜)</span>
+    </div>
+    <div class="comment-section">
+      <div class="comment-header"><span class="comment-label"> ひとことメモ</span><span class="comment-saved" id="saved-dining33">保存しました</span></div>
+      <textarea placeholder="お店の感想やメモを書いてね..." oninput="saveComment('dining33',this)"></textarea>
+    </div>
+    <div class="card-footer">
+      <a href="https://tabelog.com/tokyo/A1307/A130701/13291426/" target="_blank" rel="noopener">食べログで見る </a>
+      <span class="open-date">Open: 2023.11.24</span>
+    </div>
+  </div>
+
+  <!-- アラビカ東京 -->
+  <div class="card" data-genre="cafe" data-id="arabica">
+    <div class="card-header">
+      <span class="genre">カフェ</span>
+      <h2>アラビカ東京 麻布台ヒルズ <span class="badge badge-cafe">%ARABICA</span></h2>
+      <div class="budget">夜 ￥1,000〜￥1,999 ／ 昼 〜￥999</div>
+    </div>
+    <div class="card-body">
+      <div class="info-row"><span class="label"> 住所</span><span class="value">港区麻布台1-3-1 タワープラザ 4F</span></div>
+      <div class="info-row"><span class="label"> 最寄</span><span class="value">六本木一丁目駅 徒歩約5分</span></div>
+      <div class="info-row"><span class="label"> 営業</span><span class="value">11:00 - 20:00</span></div>
+      <div class="info-row"><span class="label"> 席数</span><span class="value">39席（店内15 + テラス24）</span></div>
+      <div class="info-row"><span class="label"> 決済</span><span class="value">VISA / Master / JCB / Suica / QRコード決済可</span></div>
+    </div>
+    <div class="tags">
+      <span> コーヒー専門</span><span> テイクアウト可</span><span> テラス席</span><span> 夜景</span><span> 一人OK</span><span> 英語メニュー</span>
+    </div>
+    <div class="comment-section">
+      <div class="comment-header"><span class="comment-label"> ひとことメモ</span><span class="comment-saved" id="saved-arabica">保存しました</span></div>
+      <textarea placeholder="お店の感想やメモを書いてね..." oninput="saveComment('arabica',this)"></textarea>
+    </div>
+    <div class="card-footer">
+      <a href="https://tabelog.com/tokyo/A1307/A130701/13291787/" target="_blank" rel="noopener">食べログで見る </a>
+      <span class="open-date">Open: 2023.11.24</span>
+    </div>
+  </div>
+
+</div>
+<footer>麻布台ヒルズ グルメガイド  情報は食べログ掲載内容に基づきます。最新情報は各店舗へお問い合わせください。</footer>
+<script>
+function filterCards(genre, btn) {
+  document.querySelectorAll('.filters button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.card').forEach(card => {
+    card.style.display = (genre === 'all' || card.dataset.genre === genre) ? '' : 'none';
+  });
+}
+let saveTimer = {};
+function saveComment(id, el) {
+  clearTimeout(saveTimer[id]);
+  saveTimer[id] = setTimeout(() => {
+    localStorage.setItem('comment-' + id, el.value);
+    const badge = document.getElementById('saved-' + id);
+    badge.style.opacity = '1';
+    setTimeout(() => badge.style.opacity = '0', 1500);
+  }, 500);
+}
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.card[data-id]').forEach(card => {
+    const id = card.dataset.id;
+    const saved = localStorage.getItem('comment-' + id);
+    if (saved) card.querySelector('textarea').value = saved;
+  });
+});
+</script>
+</body>
+</html>
